@@ -129,6 +129,116 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     <span id="toast-msg">ดำเนินการเรียบร้อย</span>
   </div>
 
+
+  <!-- Rider Login / Register Screen (PromptPay Navy-Blue Theme; hidden automatically on ?view=customer links) -->
+  <div id="auth-screen" class="fixed inset-0 z-40 hidden items-center justify-center overflow-y-auto p-4" style="background: linear-gradient(160deg, #EBF3FA 0%, #F4F8FC 100%);">
+    <div class="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl border border-sky-200/80">
+      <div class="px-6 py-6 text-center text-white" style="background: linear-gradient(135deg, #113566 0%, #1B4F91 100%);">
+        <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30">
+          <svg class="h-8 w-8 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M17 17h4v4h-4z"></path>
+            <path d="M14 20h1"></path>
+            <path d="M20 14h1"></path>
+          </svg>
+        </div>
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[10px] font-semibold tracking-wider text-sky-100">
+          THAI QR • PROMPTPAY RIDER
+        </div>
+        <h1 class="mt-2 text-xl font-bold tracking-tight">Rider Pay — ระบบสมาชิกไรเดอร์</h1>
+        <p class="mt-1 text-xs text-sky-200">เข้าสู่ระบบเพื่อสร้างลิงก์เก็บเงินและบันทึกประวัติลูกค้า</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="grid grid-cols-2 border-b border-slate-100 bg-sky-50/60 p-1.5">
+        <button type="button" id="tab-login-btn" class="rounded-xl bg-white py-2 text-sm font-semibold text-[#113566] shadow-xs transition">
+          เข้าสู่ระบบ
+        </button>
+        <button type="button" id="tab-register-btn" class="rounded-xl py-2 text-sm font-semibold text-slate-500 transition hover:text-slate-700">
+          สมัครสมาชิกใหม่
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4 p-6">
+        <div>
+          <label class="mb-1.5 block text-xs font-medium text-slate-700">เลือกแอปบริการที่คุณวิ่งงานอยู่</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="login-app-shopee" class="flex items-center justify-center gap-2 rounded-xl border-2 border-[#EE4D2D] bg-[#FFF1EB] px-3 py-2.5 text-xs font-semibold text-[#D73211] transition">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#EE4D2D]"></span>
+              ShopeeFood / SPX
+            </button>
+            <button type="button" id="login-app-green" class="flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-emerald-300">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#00B14F]"></span>
+              Grab / LINE MAN
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="login-username" class="mb-1 block text-xs font-medium text-slate-700">ชื่อผู้ใช้งาน (Username / เบอร์โทร)</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#113566] focus:bg-white focus:ring-4 focus:ring-sky-900/10">
+        </div>
+        <div>
+          <label for="login-password" class="mb-1 block text-xs font-medium text-slate-700">รหัสผ่าน</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#113566] focus:bg-white focus:ring-4 focus:ring-sky-900/10">
+        </div>
+        <p id="login-error" class="hidden rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-600"></p>
+        <button type="submit" class="w-full rounded-xl py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 active:scale-[0.99]" style="background: linear-gradient(135deg, #113566 0%, #1B4F91 100%);">
+          เข้าสู่ระบบไรเดอร์
+        </button>
+        <div class="border-t border-slate-100 pt-3 text-center">
+          <button type="button" id="demo-login-btn" class="text-xs font-semibold text-[#113566] hover:underline">
+            ทดลองใช้งานทันที (บัญชีไรเดอร์ตัวอย่าง)
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden space-y-3.5 p-6">
+        <div>
+          <label class="mb-1.5 block text-xs font-medium text-slate-700">เลือกแอปบริการที่คุณวิ่งงานอยู่</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="reg-app-shopee" class="flex items-center justify-center gap-2 rounded-xl border-2 border-[#EE4D2D] bg-[#FFF1EB] px-3 py-2.5 text-xs font-semibold text-[#D73211] transition">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#EE4D2D]"></span>
+              ShopeeFood / SPX
+            </button>
+            <button type="button" id="reg-app-green" class="flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-emerald-300">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#00B14F]"></span>
+              Grab / LINE MAN
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="reg-username" class="mb-1 block text-xs font-medium text-slate-700">ชื่อผู้ใช้งาน (สำหรับล็อกอิน)</label>
+          <input id="reg-username" type="text" required autocomplete="username" placeholder="เช่น rider01 หรือเบอร์โทร" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#113566] focus:bg-white focus:ring-4 focus:ring-sky-900/10">
+        </div>
+        <div>
+          <label for="reg-password" class="mb-1 block text-xs font-medium text-slate-700">ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)</label>
+          <input id="reg-password" type="password" required minlength="4" autocomplete="new-password" placeholder="ตั้งรหัสผ่าน" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#113566] focus:bg-white focus:ring-4 focus:ring-sky-900/10">
+        </div>
+        <div>
+          <label for="reg-rider-name" class="mb-1 block text-xs font-medium text-slate-700">ชื่อไรเดอร์ / ชื่อบัญชีรับเงิน</label>
+          <input id="reg-rider-name" type="text" required placeholder="เช่น ไรเดอร์ต้น (พร้อมเพย์)" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#113566] focus:bg-white focus:ring-4 focus:ring-sky-900/10">
+        </div>
+        <div>
+          <label for="reg-promptpay" class="mb-1 block text-xs font-medium text-slate-700">หมายเลขพร้อมเพย์เริ่มต้น (10 / 13 / 15 หลัก)</label>
+          <input id="reg-promptpay" type="text" inputmode="numeric" required placeholder="เช่น 0812345678" class="mono-font w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#113566] focus:bg-white focus:ring-4 focus:ring-sky-900/10">
+        </div>
+        <p id="reg-error" class="hidden rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-600"></p>
+        <button type="submit" class="w-full rounded-xl py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 active:scale-[0.99]" style="background: linear-gradient(135deg, #113566 0%, #1B4F91 100%);">
+          สมัครสมาชิกและเข้าใช้งาน
+        </button>
+      </form>
+
+      <div class="border-t border-slate-100 bg-sky-50/40 px-5 py-3 text-center text-[11px] text-slate-500">
+        ข้อมูลบัญชีและประวัติการเก็บเงินบันทึกปลอดภัยในเครื่องนี้ (รองรับส่งออก CSV)
+      </div>
+    </div>
+  </div>
+
   <!-- Top Bar (Shopee Rider Orange Theme) -->
   <header class="brand-gradient text-white shadow-md" style="padding-top: env(safe-area-inset-top);">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
@@ -154,7 +264,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       </div>
 
       <!-- Right Controls: Theme Switcher + View Switcher -->
-      <div class="flex shrink-0 items-center gap-2">
+      <div id="header-controls" class="flex shrink-0 items-center gap-2">
         <div class="inline-flex items-center rounded-xl bg-black/15 p-1 backdrop-blur-sm" role="group" aria-label="เลือกสีธีม">
           <button type="button" id="theme-shopee-btn" title="ธีมสีส้ม Shopee" class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition">
             <span class="h-2.5 w-2.5 rounded-full bg-[#EE4D2D] ring-1 ring-white"></span>
@@ -173,6 +283,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
           <span id="toggle-view-label">ดูมุมมองลูกค้า</span>
+        </button>
+
+        <button type="button" id="logout-btn" title="ออกจากระบบ" class="inline-flex shrink-0 items-center gap-1 rounded-xl bg-black/20 px-2.5 py-2 text-xs font-semibold text-white transition hover:bg-black/30 active:scale-[0.98]">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span class="hidden sm:inline">ออก</span>
         </button>
       </div>
     </div>
@@ -259,7 +378,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <p class="mt-1 text-xs text-slate-400">รองรับ เบอร์มือถือ 10 หลัก (ขึ้นต้นด้วย 0), บัตรประชาชน/ผู้เสียภาษี 13 หลัก, หรือ e-Wallet 15 หลัก</p>
             </div>
 
-            <!-- Rider / Account Name & Order Note -->
+            <!-- Rider / Account Name & Customer Name & Order Note -->
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label for="account-name" class="mb-1.5 block text-sm font-medium text-slate-700">
@@ -273,16 +392,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 >
               </div>
               <div>
-                <label for="order-note" class="mb-1.5 block text-sm font-medium text-slate-700">
-                  รายละเอียดออเดอร์ / หมายเหตุ
+                <label for="customer-name" class="mb-1.5 block text-sm font-medium text-slate-700">
+                  ชื่อลูกค้า / เบอร์ลูกค้า (บันทึกในประวัติ)
                 </label>
                 <input
-                  id="order-note"
+                  id="customer-name"
                   type="text"
-                  placeholder="เช่น ค่าพัสดุเก็บปลายทาง #SHP-8842"
+                  placeholder="เช่น คุณสมชาย ห้อง 302"
                   class="brand-input w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 outline-none transition"
                 >
               </div>
+            </div>
+            <div>
+              <label for="order-note" class="mb-1.5 block text-sm font-medium text-slate-700">
+                รายละเอียดออเดอร์ / หมายเหตุ
+              </label>
+              <input
+                id="order-note"
+                type="text"
+                placeholder="เช่น ค่าพัสดุเก็บปลายทาง #SHP-8842"
+                class="brand-input w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 outline-none transition"
+              >
             </div>
 
             <!-- Amount -->
@@ -318,16 +448,72 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               </div>
             </div>
 
-            <!-- Copy Customer Payment Link -->
-            <div class="pt-1">
-              <button type="button" id="copy-link-btn" class="brand-gradient flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 active:scale-[0.99]">
+            <!-- Copy Customer Payment Link + Record Transaction -->
+            <div class="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-12">
+              <button type="button" id="copy-link-btn" class="brand-gradient sm:col-span-8 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95 active:scale-[0.99]">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
                 </svg>
                 คัดลอกลิงก์ชำระเงินส่งให้ลูกค้า
               </button>
+              <button type="button" id="record-tx-btn" class="brand-outline-btn sm:col-span-4 flex w-full items-center justify-center gap-1.5 rounded-xl border bg-white px-3 py-3 text-xs font-semibold shadow-xs transition active:scale-[0.99]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+                บันทึกประวัติ
+              </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Rider Billing History Database -->
+        <div class="rounded-2xl bg-white p-5 shadow-sm border brand-border sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">ประวัติการเรียกเก็บเงินลูกค้า</h3>
+              <p class="text-xs text-slate-500">บัญชีที่ล็อกอิน: <strong id="current-rider-badge" class="brand-text">-</strong></p>
+            </div>
+            <button type="button" id="export-csv-btn" class="inline-flex items-center gap-1.5 rounded-lg brand-soft-bg brand-soft-hover px-3 py-1.5 text-xs font-semibold brand-text transition">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              ส่งออก CSV
+            </button>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="mb-4 grid grid-cols-3 gap-2.5 text-center">
+            <div class="rounded-xl bg-slate-50 p-2.5 ring-1 ring-slate-100">
+              <span class="block text-[11px] text-slate-500">รายการทั้งหมด</span>
+              <span id="stat-total-count" class="mono-font text-base font-bold text-slate-800">0</span>
+            </div>
+            <div class="rounded-xl bg-amber-50 p-2.5 ring-1 ring-amber-100">
+              <span class="block text-[11px] text-amber-700">รอชำระ</span>
+              <span id="stat-pending-amt" class="mono-font text-base font-bold text-amber-700">฿0</span>
+            </div>
+            <div class="rounded-xl bg-emerald-50 p-2.5 ring-1 ring-emerald-100">
+              <span class="block text-[11px] text-emerald-700">ชำระแล้ว</span>
+              <span id="stat-paid-amt" class="mono-font text-base font-bold text-emerald-700">฿0</span>
+            </div>
+          </div>
+
+          <!-- Filter & Search -->
+          <div class="mb-3 flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs">
+              <button type="button" data-tx-filter="all" class="tx-filter-btn rounded-lg bg-white px-2.5 py-1 font-semibold text-slate-800 shadow-xs">ทั้งหมด</button>
+              <button type="button" data-tx-filter="pending" class="tx-filter-btn rounded-lg px-2.5 py-1 font-medium text-slate-500">รอชำระ</button>
+              <button type="button" data-tx-filter="paid" class="tx-filter-btn rounded-lg px-2.5 py-1 font-medium text-slate-500">ชำระแล้ว</button>
+            </div>
+            <input id="tx-search-input" type="text" placeholder="ค้นหาชื่อลูกค้า / ออเดอร์..." class="brand-input flex-1 min-w-[150px] rounded-xl border border-slate-200 px-3 py-1.5 text-xs text-slate-800 outline-none transition">
+          </div>
+
+          <!-- History List -->
+          <div id="tx-history-list" class="max-h-80 space-y-2.5 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
           </div>
         </div>
 
@@ -417,7 +603,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             <!-- Customer Payment Steps -->
             <div class="mt-4 w-full rounded-xl bg-slate-50 p-3 text-left text-[11px] leading-relaxed text-slate-600 ring-1 ring-slate-100">
               <p class="font-semibold text-slate-800">ขั้นตอนการชำระเงินสำหรับลูกค้า:</p>
-              <p class="mt-0.5">1. กดบันทึกรูป PNG หรือแคปหน้าจอนี้</p>
+              <p class="mt-0.5">1. กดบันทึกรูปภาพ (JPEG) หรือแคปหน้าจอนี้</p>
               <p>2. กดปุ่ม <strong class="brand-text">เปิดแอปธนาคาร</strong> เพื่อเลือกธนาคารที่ใช้งาน</p>
               <p>3. แจ้งหรือส่งสลิปยืนยันให้ไรเดอร์ทันที</p>
             </div>
@@ -437,7 +623,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            บันทึกรูป PNG
+            บันทึกรูป JPEG
           </button>
           <button type="button" id="open-bank-modal-btn" class="brand-outline-btn inline-flex items-center justify-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-semibold shadow-sm transition active:scale-[0.99]">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -521,7 +707,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       <!-- Modal Footer -->
       <div class="border-t border-slate-100 bg-slate-50 px-5 py-3 text-center text-[11px] text-slate-500">
-        แตะที่ธนาคารเพื่อเปิดแอปธนาคารบนมือถือของคุณโดยตรง แล้วเลือกสแกน QR จากรูปภาพ
+        Android จะเปิดแอปธนาคารทันที • iPhone จะเปิดหน้าแอปแล้วกดปุ่ม "เปิด" เพื่อเข้าสแกน QR จากรูปภาพ
       </div>
     </div>
   </div>
@@ -560,10 +746,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     const STORAGE_KEY_PRESETS = "rider_promptpay_presets_v1";
     const STORAGE_KEY_LAST = "rider_promptpay_last_v1";
+    const STORAGE_KEY_USERS = "rider_pay_users_db_v1";
+    const STORAGE_KEY_SESSION = "rider_pay_active_session_v1";
+    const STORAGE_KEY_TX_PREFIX = "rider_pay_tx_db_v1_";
 
     // DOM Elements
+    const authScreenEl = document.getElementById("auth-screen");
+    const tabLoginBtn = document.getElementById("tab-login-btn");
+    const tabRegisterBtn = document.getElementById("tab-register-btn");
+    const loginFormEl = document.getElementById("login-form");
+    const registerFormEl = document.getElementById("register-form");
+    const loginErrorEl = document.getElementById("login-error");
+    const regErrorEl = document.getElementById("reg-error");
+    const currentRiderBadge = document.getElementById("current-rider-badge");
+    const txHistoryListEl = document.getElementById("tx-history-list");
+    const txSearchInput = document.getElementById("tx-search-input");
+    const statTotalCountEl = document.getElementById("stat-total-count");
+    const statPendingAmtEl = document.getElementById("stat-pending-amt");
+    const statPaidAmtEl = document.getElementById("stat-paid-amt");
     const idInput = document.getElementById("promptpay-id");
     const nameInput = document.getElementById("account-name");
+    const customerNameInput = document.getElementById("customer-name");
     const noteInput = document.getElementById("order-note");
     const amountInput = document.getElementById("amount-input");
     const idTypeBadge = document.getElementById("id-type-badge");
@@ -590,6 +793,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     let currentPayload = "";
     let isCustomerView = false;
+    let isLockedCustomerLink = false;
     let currentTheme = DEFAULT_CONFIG.defaultTheme === "green" ? "green" : "shopee";
     let toastTimer = null;
 
@@ -768,6 +972,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
 
     function applyViewMode() {
+      const headerControlsEl = document.getElementById("header-controls");
+      if (isLockedCustomerLink) {
+        if (riderControlsEl && riderControlsEl.parentNode) {
+          riderControlsEl.remove();
+        }
+        if (headerControlsEl) {
+          headerControlsEl.classList.add("hidden");
+        }
+        qrPreviewSectionEl.classList.remove("lg:col-span-5");
+        qrPreviewSectionEl.classList.add("lg:col-span-12");
+        return;
+      }
       if (isCustomerView) {
         riderControlsEl.classList.add("hidden");
         qrPreviewSectionEl.classList.remove("lg:col-span-5");
@@ -997,14 +1213,44 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ctx.font = "400 19px Kanit, sans-serif";
       ctx.fillText("สแกน QR โอนเงินได้จากทุกแอปธนาคาร • ส่งสลิปให้ไรเดอร์หลังโอน", W / 2, H - 25);
 
-      const link = document.createElement("a");
       const safeId = sanitizeDigits(idInput.value) || "rider-promptpay";
-      link.download = `rider-pay-${safeId}${hasAmount ? "-" + rawAmount.toFixed(2) : ""}.png`;
-      link.href = out.toDataURL("image/png");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast("บันทึกรูปคิวอาร์โค้ด PNG เรียบร้อยแล้ว");
+      const fileName = `rider-pay-${safeId}${hasAmount ? "-" + rawAmount.toFixed(2) : ""}.jpg`;
+      const jpegDataUrl = out.toDataURL("image/jpeg", 0.95);
+
+      const triggerDirectDownload = () => {
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = jpegDataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("บันทึกรูปภาพ JPEG เรียบร้อยแล้ว");
+      };
+
+      // On iOS/Android, try native Share Sheet so users can tap "Save Image" straight to Photos gallery
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+      if (isMobile && navigator.share && navigator.canShare && out.toBlob) {
+        out.toBlob((blob) => {
+          if (!blob) {
+            triggerDirectDownload();
+            return;
+          }
+          try {
+            const file = new File([blob], fileName, { type: "image/jpeg" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: "PromptPay QR" })
+                .then(() => showToast("เปิดหน้าต่างบันทึกรูปภาพ JPEG แล้ว"))
+                .catch((err) => {
+                  if (!err || err.name !== "AbortError") triggerDirectDownload();
+                });
+              return;
+            }
+          } catch (err) {}
+          triggerDirectDownload();
+        }, "image/jpeg", 0.95);
+      } else {
+        triggerDirectDownload();
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -1036,26 +1282,368 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       document.body.removeChild(ta);
     }
 
+    // -------------------------------------------------------------------------
+    // Rider Membership Auth & Billing History Local Database
+    // -------------------------------------------------------------------------
+    let activeUser = null;
+    let activeTxFilter = "all";
+
+    function loadUsersDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_USERS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveUsersDB(users) {
+      try {
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+      } catch (err) {}
+    }
+
+    function getTxStorageKey() {
+      return STORAGE_KEY_TX_PREFIX + (activeUser ? activeUser.username : "guest");
+    }
+
+    function loadTransactions() {
+      try {
+        const raw = localStorage.getItem(getTxStorageKey());
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveTransactions(list) {
+      try {
+        localStorage.setItem(getTxStorageKey(), JSON.stringify(list));
+      } catch (err) {}
+    }
+
+    function formatThaiDateTime(isoStr) {
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleString("th-TH", {
+          day: "numeric",
+          month: "short",
+          year: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        }) + " น.";
+      } catch (err) {
+        return isoStr || "-";
+      }
+    }
+
+    function buildCustomerShareUrl(customData = null) {
+      const pid = customData ? customData.promptPayId : sanitizeDigits(idInput.value);
+      const rName = customData ? customData.riderName : nameInput.value.trim();
+      const note = customData ? customData.orderNote : noteInput.value.trim();
+      const amt = customData ? customData.amount : parseFloat(amountInput.value);
+      const theme = customData ? customData.theme : currentTheme;
+
+      const params = new URLSearchParams();
+      params.set("id", pid);
+      if (rName) params.set("name", rName);
+      if (note) params.set("note", note);
+      if (typeof amt === "number" && !Number.isNaN(amt) && amt > 0) params.set("amt", amt.toFixed(2));
+      params.set("theme", theme || "shopee");
+      params.set("view", "customer");
+
+      const base = window.location.origin && window.location.origin !== "null"
+        ? window.location.origin + window.location.pathname
+        : "index.html";
+      return `${base}?${params.toString()}`;
+    }
+
+    function recordTransaction(silent = false) {
+      const target = parsePromptPayTarget(idInput.value);
+      if (!target.valid) {
+        if (!silent) showToast("กรุณากรอกหมายเลขพร้อมเพย์ให้ถูกต้องก่อนบันทึก", true);
+        return null;
+      }
+      const amt = parseFloat(amountInput.value);
+      const validAmt = !Number.isNaN(amt) && amt > 0 ? amt : 0;
+      const tx = {
+        id: "TX" + Date.now().toString(36).toUpperCase(),
+        customerName: (customerNameInput ? customerNameInput.value.trim() : "") || "ลูกค้าทั่วไป",
+        orderNote: noteInput.value.trim() || "ค่าสินค้า / ค่าจัดส่ง",
+        amount: validAmt,
+        promptPayId: sanitizeDigits(idInput.value),
+        riderName: nameInput.value.trim() || "ไรเดอร์จัดส่ง",
+        theme: currentTheme,
+        status: "pending",
+        createdAt: new Date().toISOString(),
+        paidAt: null
+      };
+      const list = loadTransactions();
+      list.unshift(tx);
+      saveTransactions(list.slice(0, 300));
+      renderTransactions();
+      if (!silent) showToast(`บันทึกประวัติเรียกเก็บเงิน (${tx.customerName}) แล้ว`);
+      return tx;
+    }
+
+    function renderTransactions() {
+      if (!txHistoryListEl) return;
+      const all = loadTransactions();
+
+      let pendingSum = 0;
+      let paidSum = 0;
+      all.forEach((tx) => {
+        const a = Number(tx.amount) || 0;
+        if (tx.status === "paid") paidSum += a;
+        else pendingSum += a;
+      });
+
+      if (statTotalCountEl) statTotalCountEl.textContent = String(all.length);
+      if (statPendingAmtEl) statPendingAmtEl.textContent = "฿" + pendingSum.toLocaleString("th-TH", { maximumFractionDigits: 2 });
+      if (statPaidAmtEl) statPaidAmtEl.textContent = "฿" + paidSum.toLocaleString("th-TH", { maximumFractionDigits: 2 });
+
+      const q = (txSearchInput ? txSearchInput.value : "").trim().toLowerCase();
+      const filtered = all.filter((tx) => {
+        if (activeTxFilter !== "all" && tx.status !== activeTxFilter) return false;
+        if (!q) return true;
+        return (
+          (tx.customerName || "").toLowerCase().includes(q) ||
+          (tx.orderNote || "").toLowerCase().includes(q) ||
+          String(tx.amount || "").includes(q)
+        );
+      });
+
+      txHistoryListEl.innerHTML = "";
+      if (filtered.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "py-6 text-center text-xs text-slate-400";
+        empty.textContent = all.length === 0
+          ? "ยังไม่มีประวัติการเรียกเก็บเงิน — กด 'คัดลอกลิงก์ชำระเงิน' หรือ 'บันทึกประวัติ' เพื่อเริ่มบันทึก"
+          : "ไม่พบรายการตามเงื่อนไขที่ค้นหา";
+        txHistoryListEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((tx) => {
+        const row = document.createElement("div");
+        row.className = "rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs transition hover:bg-white";
+
+        const top = document.createElement("div");
+        top.className = "flex items-start justify-between gap-2";
+
+        const info = document.createElement("div");
+        info.className = "min-w-0 flex-1";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "flex flex-wrap items-center gap-1.5";
+
+        const dot = document.createElement("span");
+        dot.className = "h-2 w-2 rounded-full shrink-0";
+        dot.style.backgroundColor = tx.theme === "green" ? "#00B14F" : "#EE4D2D";
+
+        const custEl = document.createElement("span");
+        custEl.className = "font-semibold text-slate-900";
+        custEl.textContent = tx.customerName || "ลูกค้าทั่วไป";
+
+        const statusBadge = document.createElement("span");
+        statusBadge.className = tx.status === "paid"
+          ? "rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700"
+          : "rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700";
+        statusBadge.textContent = tx.status === "paid" ? "ชำระแล้ว" : "รอชำระ";
+
+        titleRow.appendChild(dot);
+        titleRow.appendChild(custEl);
+        titleRow.appendChild(statusBadge);
+
+        const noteEl = document.createElement("p");
+        noteEl.className = "mt-0.5 text-[11px] text-slate-600 truncate";
+        noteEl.textContent = tx.orderNote || "-";
+
+        const timeEl = document.createElement("p");
+        timeEl.className = "mt-0.5 text-[10px] text-slate-400";
+        timeEl.textContent = tx.status === "paid" && tx.paidAt
+          ? `สร้าง: ${formatThaiDateTime(tx.createdAt)} • จ่ายแล้ว: ${formatThaiDateTime(tx.paidAt)}`
+          : `เวลาทำรายการ: ${formatThaiDateTime(tx.createdAt)}`;
+
+        info.appendChild(titleRow);
+        info.appendChild(noteEl);
+        info.appendChild(timeEl);
+
+        const amtEl = document.createElement("div");
+        amtEl.className = "mono-font shrink-0 text-right text-sm font-bold " + (tx.status === "paid" ? "text-emerald-600" : "brand-text");
+        amtEl.textContent = tx.amount > 0
+          ? "฿" + Number(tx.amount).toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : "ไม่ระบุยอด";
+
+        top.appendChild(info);
+        top.appendChild(amtEl);
+
+        const actions = document.createElement("div");
+        actions.className = "mt-2.5 flex flex-wrap items-center justify-end gap-1.5 border-t border-slate-200/70 pt-2";
+
+        const togglePaidBtn = document.createElement("button");
+        togglePaidBtn.type = "button";
+        togglePaidBtn.className = tx.status === "paid"
+          ? "rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+          : "rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700";
+        togglePaidBtn.textContent = tx.status === "paid" ? "เปลี่ยนเป็นรอชำระ" : "✓ ยืนยันรับเงินแล้ว";
+        togglePaidBtn.addEventListener("click", () => {
+          const updated = loadTransactions().map((item) => {
+            if (item.id !== tx.id) return item;
+            const nextPaid = item.status !== "paid";
+            return { ...item, status: nextPaid ? "paid" : "pending", paidAt: nextPaid ? new Date().toISOString() : null };
+          });
+          saveTransactions(updated);
+          renderTransactions();
+          showToast(tx.status === "paid" ? "เปลี่ยนสถานะเป็นรอชำระแล้ว" : "บันทึกสถานะชำระเงินแล้ว");
+        });
+
+        const copyAgainBtn = document.createElement("button");
+        copyAgainBtn.type = "button";
+        copyAgainBtn.className = "rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100";
+        copyAgainBtn.textContent = "คัดลอกลิงก์";
+        copyAgainBtn.addEventListener("click", () => {
+          copyTextWithFallback(buildCustomerShareUrl(tx), `คัดลอกลิงก์ของ ${tx.customerName} แล้ว`);
+        });
+
+        const delTxBtn = document.createElement("button");
+        delTxBtn.type = "button";
+        delTxBtn.className = "rounded-lg px-2 py-1 text-[11px] font-medium text-rose-500 hover:bg-rose-50";
+        delTxBtn.textContent = "ลบ";
+        delTxBtn.addEventListener("click", () => {
+          const updated = loadTransactions().filter((item) => item.id !== tx.id);
+          saveTransactions(updated);
+          renderTransactions();
+          showToast("ลบรายการออกจากประวัติแล้ว");
+        });
+
+        actions.appendChild(togglePaidBtn);
+        actions.appendChild(copyAgainBtn);
+        actions.appendChild(delTxBtn);
+
+        row.appendChild(top);
+        row.appendChild(actions);
+        txHistoryListEl.appendChild(row);
+      });
+    }
+
+    function exportTransactionsCSV() {
+      const list = loadTransactions();
+      if (list.length === 0) {
+        showToast("ยังไม่มีประวัติให้ส่งออก", true);
+        return;
+      }
+      const headers = ["รหัสรายการ", "วันเวลาทำรายการ", "ชื่อลูกค้า", "รายละเอียดออเดอร์", "ยอดเงิน (บาท)", "สถานะ", "เวลาชำระแล้ว", "ค่ายธีม", "เลขพร้อมเพย์"];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = list.map((tx) => [
+        tx.id,
+        formatThaiDateTime(tx.createdAt),
+        tx.customerName,
+        tx.orderNote,
+        tx.amount || 0,
+        tx.status === "paid" ? "ชำระแล้ว" : "รอชำระ",
+        tx.paidAt ? formatThaiDateTime(tx.paidAt) : "-",
+        tx.theme === "green" ? "Grab / LINE MAN" : "Shopee",
+        tx.promptPayId
+      ].map(esc).join(","));
+
+      const csvContent = "\uFEFF" + [headers.map(esc).join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rider-pay-history-${activeUser ? activeUser.username : "rider"}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("ส่งออกไฟล์ประวัติ CSV เรียบร้อยแล้ว");
+    }
+
+    function showAuthScreen(mode = "login") {
+      if (isLockedCustomerLink) return;
+      authScreenEl.classList.remove("hidden");
+      authScreenEl.classList.add("flex");
+      switchAuthTab(mode);
+    }
+
+    function hideAuthScreen() {
+      authScreenEl.classList.add("hidden");
+      authScreenEl.classList.remove("flex");
+    }
+
+    let selectedAuthPlatform = DEFAULT_CONFIG.defaultTheme === "green" ? "green" : "shopee";
+
+    const loginAppShopeeBtn = document.getElementById("login-app-shopee");
+    const loginAppGreenBtn = document.getElementById("login-app-green");
+    const regAppShopeeBtn = document.getElementById("reg-app-shopee");
+    const regAppGreenBtn = document.getElementById("reg-app-green");
+
+    function setAuthPlatform(platform) {
+      selectedAuthPlatform = platform === "green" ? "green" : "shopee";
+      const activeShopeeCls = "flex items-center justify-center gap-2 rounded-xl border-2 border-[#EE4D2D] bg-[#FFF1EB] px-3 py-2.5 text-xs font-semibold text-[#D73211] transition";
+      const inactiveShopeeCls = "flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-orange-300";
+      const activeGreenCls = "flex items-center justify-center gap-2 rounded-xl border-2 border-[#00B14F] bg-[#E8F8EF] px-3 py-2.5 text-xs font-semibold text-[#008A3D] transition";
+      const inactiveGreenCls = "flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-emerald-300";
+
+      if (selectedAuthPlatform === "shopee") {
+        loginAppShopeeBtn.className = activeShopeeCls;
+        regAppShopeeBtn.className = activeShopeeCls;
+        loginAppGreenBtn.className = inactiveGreenCls;
+        regAppGreenBtn.className = inactiveGreenCls;
+      } else {
+        loginAppGreenBtn.className = activeGreenCls;
+        regAppGreenBtn.className = activeGreenCls;
+        loginAppShopeeBtn.className = inactiveShopeeCls;
+        regAppShopeeBtn.className = inactiveShopeeCls;
+      }
+    }
+
+    function switchAuthTab(mode) {
+      loginErrorEl.classList.add("hidden");
+      regErrorEl.classList.add("hidden");
+      if (mode === "register") {
+        loginFormEl.classList.add("hidden");
+        registerFormEl.classList.remove("hidden");
+        tabRegisterBtn.className = "rounded-xl bg-white py-2 text-sm font-semibold text-[#113566] shadow-xs transition";
+        tabLoginBtn.className = "rounded-xl py-2 text-sm font-semibold text-slate-500 transition hover:text-slate-700";
+      } else {
+        registerFormEl.classList.add("hidden");
+        loginFormEl.classList.remove("hidden");
+        tabLoginBtn.className = "rounded-xl bg-white py-2 text-sm font-semibold text-[#113566] shadow-xs transition";
+        tabRegisterBtn.className = "rounded-xl py-2 text-sm font-semibold text-slate-500 transition hover:text-slate-700";
+      }
+    }
+
+    function setLoggedInUser(user, overridePlatform = null) {
+      activeUser = user;
+      const chosenTheme = overridePlatform || user.platform || currentTheme || "shopee";
+      try {
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify({ username: user.username }));
+      } catch (err) {}
+      if (currentRiderBadge) {
+        const appLabel = chosenTheme === "green" ? "Grab/LINE MAN" : "Shopee";
+        currentRiderBadge.textContent = `${user.riderName} (@${user.username} • ${appLabel})`;
+      }
+      if (user.promptPayId) idInput.value = user.promptPayId;
+      if (user.riderName) nameInput.value = user.riderName;
+      applyTheme(chosenTheme, false);
+      hideAuthScreen();
+      updateQR();
+      renderTransactions();
+    }
+
     function copyCustomerLink() {
       const target = parsePromptPayTarget(idInput.value);
       if (!target.valid) {
         showToast("กรุณากรอกหมายเลขพร้อมเพย์ให้ครบถ้วนก่อนสร้างลิงก์", true);
         return;
       }
-      const params = new URLSearchParams();
-      params.set("id", sanitizeDigits(idInput.value));
-      if (nameInput.value.trim()) params.set("name", nameInput.value.trim());
-      if (noteInput.value.trim()) params.set("note", noteInput.value.trim());
-      const amt = parseFloat(amountInput.value);
-      if (!Number.isNaN(amt) && amt > 0) params.set("amt", amt.toFixed(2));
-      params.set("theme", currentTheme);
-      params.set("view", "customer");
-
-      const base = window.location.origin && window.location.origin !== "null"
-        ? window.location.origin + window.location.pathname
-        : "rider-pay.html";
-      const shareUrl = `${base}?${params.toString()}`;
-      copyTextWithFallback(shareUrl, "คัดลอกลิงก์ชำระเงินสำหรับส่งให้ลูกค้าแล้ว");
+      const shareUrl = buildCustomerShareUrl();
+      recordTransaction(true);
+      copyTextWithFallback(shareUrl, "คัดลอกลิงก์และบันทึกประวัติเรียกเก็บเงินแล้ว");
     }
 
     function copyPayload() {
@@ -1075,6 +1663,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     amountInput.addEventListener("input", updateQR);
 
     toggleViewBtn.addEventListener("click", () => {
+      if (isLockedCustomerLink) return;
       isCustomerView = !isCustomerView;
       applyViewMode();
     });
@@ -1120,6 +1709,108 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
 
     document.getElementById("copy-link-btn").addEventListener("click", copyCustomerLink);
+    document.getElementById("record-tx-btn").addEventListener("click", () => recordTransaction(false));
+    document.getElementById("export-csv-btn").addEventListener("click", exportTransactionsCSV);
+    txSearchInput.addEventListener("input", renderTransactions);
+
+    document.querySelectorAll(".tx-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTxFilter = btn.getAttribute("data-tx-filter") || "all";
+        document.querySelectorAll(".tx-filter-btn").forEach((b) => {
+          b.className = b === btn
+            ? "tx-filter-btn rounded-lg bg-white px-2.5 py-1 font-semibold text-slate-800 shadow-xs"
+            : "tx-filter-btn rounded-lg px-2.5 py-1 font-medium text-slate-500";
+        });
+        renderTransactions();
+      });
+    });
+
+    tabLoginBtn.addEventListener("click", () => switchAuthTab("login"));
+    tabRegisterBtn.addEventListener("click", () => switchAuthTab("register"));
+    loginAppShopeeBtn.addEventListener("click", () => setAuthPlatform("shopee"));
+    loginAppGreenBtn.addEventListener("click", () => setAuthPlatform("green"));
+    regAppShopeeBtn.addEventListener("click", () => setAuthPlatform("shopee"));
+    regAppGreenBtn.addEventListener("click", () => setAuthPlatform("green"));
+
+    loginFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("login-username").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      const users = loadUsersDB();
+      const found = users.find((u) => u.username === username && u.password === password);
+      if (!found) {
+        loginErrorEl.textContent = "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง (หากยังไม่มีบัญชี กดแท็บสมัครสมาชิกใหม่ได้เลย)";
+        loginErrorEl.classList.remove("hidden");
+        return;
+      }
+      found.platform = selectedAuthPlatform;
+      saveUsersDB(users);
+      loginErrorEl.classList.add("hidden");
+      setLoggedInUser(found, selectedAuthPlatform);
+      showToast(`ยินดีต้อนรับคุณ ${found.riderName}`);
+    });
+
+    registerFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim().toLowerCase();
+      const password = document.getElementById("reg-password").value;
+      const riderName = document.getElementById("reg-rider-name").value.trim();
+      const promptPayId = sanitizeDigits(document.getElementById("reg-promptpay").value);
+
+      if (!username || password.length < 4) {
+        regErrorEl.textContent = "กรุณากรอกชื่อผู้ใช้และรหัสผ่านอย่างน้อย 4 ตัวอักษร";
+        regErrorEl.classList.remove("hidden");
+        return;
+      }
+      if (!parsePromptPayTarget(promptPayId).valid) {
+        regErrorEl.textContent = "หมายเลขพร้อมเพย์ไม่ถูกต้อง (ต้องเป็นเบอร์มือถือ 10 หลัก, บัตร ปชช. 13 หลัก หรือ e-Wallet 15 หลัก)";
+        regErrorEl.classList.remove("hidden");
+        return;
+      }
+
+      const users = loadUsersDB();
+      if (users.some((u) => u.username === username)) {
+        regErrorEl.textContent = "ชื่อผู้ใช้งานนี้ถูกสมัครไปแล้ว กรุณาใช้ชื่ออื่นหรือเข้าสู่ระบบ";
+        regErrorEl.classList.remove("hidden");
+        return;
+      }
+
+      const newUser = { username, password, riderName, promptPayId, platform: selectedAuthPlatform, createdAt: new Date().toISOString() };
+      users.push(newUser);
+      saveUsersDB(users);
+      regErrorEl.classList.add("hidden");
+      setLoggedInUser(newUser, selectedAuthPlatform);
+      showToast("สมัครสมาชิกและเข้าสู่ระบบเรียบร้อยแล้ว");
+    });
+
+    document.getElementById("demo-login-btn").addEventListener("click", () => {
+      const users = loadUsersDB();
+      let demo = users.find((u) => u.username === "rider");
+      if (!demo) {
+        demo = {
+          username: "rider",
+          password: "1234",
+          riderName: DEFAULT_CONFIG.accountName,
+          promptPayId: DEFAULT_CONFIG.promptPayId,
+          platform: selectedAuthPlatform,
+          createdAt: new Date().toISOString()
+        };
+        users.push(demo);
+      } else {
+        demo.platform = selectedAuthPlatform;
+      }
+      saveUsersDB(users);
+      setLoggedInUser(demo, selectedAuthPlatform);
+      showToast("เข้าสู่ระบบด้วยบัญชีไรเดอร์ตัวอย่างแล้ว");
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      activeUser = null;
+      try { localStorage.removeItem(STORAGE_KEY_SESSION); } catch (err) {}
+      document.getElementById("login-password").value = "";
+      showAuthScreen("login");
+      showToast("ออกจากระบบเรียบร้อยแล้ว");
+    });
 
     document.getElementById("toggle-payload-btn").addEventListener("click", () => {
       payloadBox.classList.toggle("hidden");
@@ -1132,26 +1823,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // Thai Banking Apps Picker Modal (All Thai Banks + Wallets)
     // -------------------------------------------------------------------------
     const THAI_BANKS = [
-      { code: "KBANK", nameTh: "กสิกรไทย", appName: "K PLUS", bg: "#138F2D", fg: "#FFFFFF", scheme: "kplus://" },
-      { code: "SCB", nameTh: "ไทยพาณิชย์", appName: "SCB EASY", bg: "#4E2A84", fg: "#FFFFFF", scheme: "scbeasy://" },
-      { code: "KTB", nameTh: "กรุงไทย", appName: "Krungthai NEXT", bg: "#00A5E5", fg: "#FFFFFF", scheme: "krungthainext://" },
-      { code: "BBL", nameTh: "กรุงเทพ", appName: "Bangkok Bank", bg: "#1E4598", fg: "#FFFFFF", scheme: "bualuangmbanking://" },
-      { code: "BAY", nameTh: "กรุงศรีอยุธยา", appName: "KMA krungsri", bg: "#FEC43B", fg: "#1E293B", scheme: "kma://" },
-      { code: "TTB", nameTh: "ทหารไทยธนชาต", appName: "ttb touch", bg: "#0050F0", fg: "#FFFFFF", scheme: "ttbtouch://" },
-      { code: "GSB", nameTh: "ออมสิน", appName: "MyMo by GSB", bg: "#EB198D", fg: "#FFFFFF", scheme: "mymobygsb://" },
-      { code: "BAAC", nameTh: "ธ.ก.ส.", appName: "BAAC Mobile", bg: "#4B9B1D", fg: "#FFFFFF", scheme: "baacmobile://" },
-      { code: "UOB", nameTh: "ยูโอบี", appName: "UOB TMRW", bg: "#0B3979", fg: "#FFFFFF", scheme: "uobtmrw://" },
-      { code: "CIMB", nameTh: "ซีไอเอ็มบี ไทย", appName: "CIMB THAI", bg: "#7E1416", fg: "#FFFFFF", scheme: "cimbthai://" },
-      { code: "KKP", nameTh: "เกียรตินาคินภัทร", appName: "KKP MOBILE", bg: "#5A4A9E", fg: "#FFFFFF", scheme: "kkpmobile://" },
-      { code: "TISCO", nameTh: "ทิสโก้", appName: "TISCO My Wealth", bg: "#12549F", fg: "#FFFFFF", scheme: "tiscomywealth://" },
-      { code: "LH", nameTh: "แลนด์ แอนด์ เฮ้าส์", appName: "LHB You", bg: "#6D6E71", fg: "#FFFFFF", scheme: "lhbyou://" },
-      { code: "GHB", nameTh: "อาคารสงเคราะห์", appName: "GHB ALL GEN", bg: "#F58220", fg: "#FFFFFF", scheme: "ghballgen://" },
-      { code: "IBANK", nameTh: "อิสลามแห่งประเทศไทย", appName: "ibank", bg: "#134611", fg: "#FFFFFF", scheme: "ibank://" },
-      { code: "TCRB", nameTh: "ไทยเครดิต", appName: "alpha by Thai Credit", bg: "#0066B3", fg: "#FFFFFF", scheme: "alphabythaicredit://" },
-      { code: "ICBC", nameTh: "ไอซีบีซี (ไทย)", appName: "ICBC Thai", bg: "#C8102E", fg: "#FFFFFF", scheme: "icbcthai://" },
-      { code: "TMN", nameTh: "ทรูมันนี่", appName: "TrueMoney", bg: "#FF6F00", fg: "#FFFFFF", scheme: "truemoney://" },
-      { code: "PTG", nameTh: "เป๋าตัง", appName: "เป๋าตัง (Paotang)", bg: "#0095DA", fg: "#FFFFFF", scheme: "paotang://" }
+      { code: "KBANK", nameTh: "กสิกรไทย", appName: "K PLUS", bg: "#138F2D", fg: "#FFFFFF", iosId: "361170631", androidPkg: "com.kasikorn.retail.mbanking.wap" },
+      { code: "SCB", nameTh: "ไทยพาณิชย์", appName: "SCB EASY", bg: "#4E2A84", fg: "#FFFFFF", iosId: "568388474", androidPkg: "com.scb.phone" },
+      { code: "KTB", nameTh: "กรุงไทย", appName: "Krungthai NEXT", bg: "#00A5E5", fg: "#FFFFFF", iosId: "436753378", androidPkg: "ktbcs.netbank" },
+      { code: "BBL", nameTh: "กรุงเทพ", appName: "Bangkok Bank", bg: "#1E4598", fg: "#FFFFFF", iosId: "660238716", androidPkg: "com.bbl.mobilebanking" },
+      { code: "BAY", nameTh: "กรุงศรีอยุธยา", appName: "krungsri (KMA)", bg: "#FEC43B", fg: "#1E293B", iosId: "571873195", androidPkg: "com.krungsri.kma" },
+      { code: "TTB", nameTh: "ทหารไทยธนชาต", appName: "ttb touch", bg: "#0050F0", fg: "#FFFFFF", iosId: "884079963", androidPkg: "com.TMBTOUCH.PRODUCTION" },
+      { code: "GSB", nameTh: "ออมสิน", appName: "MyMo by GSB", bg: "#EB198D", fg: "#FFFFFF", iosId: "987047466", androidPkg: "com.mobilife.gsb.mymo" },
+      { code: "BAAC", nameTh: "ธ.ก.ส.", appName: "BAAC Mobile", bg: "#4B9B1D", fg: "#FFFFFF", iosId: "1591473167", androidPkg: "com.baac.amobileplus" },
+      { code: "UOB", nameTh: "ยูโอบี", appName: "UOB TMRW", bg: "#0B3979", fg: "#FFFFFF", iosId: "1220331876", androidPkg: "com.uob.mightyth2" },
+      { code: "CIMB", nameTh: "ซีไอเอ็มบี ไทย", appName: "CIMB THAI", bg: "#7E1416", fg: "#FFFFFF", iosId: "1437400271", androidPkg: "com.cimbthai.digital.mycimb" },
+      { code: "KKP", nameTh: "เกียรตินาคินภัทร", appName: "KKP Better", bg: "#5A4A9E", fg: "#FFFFFF", iosId: "1505736485", androidPkg: "com.kkp.kkpmobile" },
+      { code: "TISCO", nameTh: "ทิสโก้", appName: "TISCO My Wealth", bg: "#12549F", fg: "#FFFFFF", iosId: "1164843396", androidPkg: "com.tisconet.mba" },
+      { code: "LH", nameTh: "แลนด์ แอนด์ เฮ้าส์", appName: "LHB You", bg: "#6D6E71", fg: "#FFFFFF", iosId: "1632875085", androidPkg: "com.lh.lhbu" },
+      { code: "GHB", nameTh: "อาคารสงเคราะห์", appName: "GHB ALL GEN", bg: "#F58220", fg: "#FFFFFF", iosId: "6443715847", androidPkg: "th.co.ghbank.allgen" },
+      { code: "TCRB", nameTh: "ไทยเครดิต", appName: "alpha by Thai Credit", bg: "#0066B3", fg: "#FFFFFF", iosId: "1554041397", androidPkg: "com.tcrbank.retail.mobilebanking" },
+      { code: "ICBC", nameTh: "ไอซีบีซี (ไทย)", appName: "ICBC Mobile", bg: "#C8102E", fg: "#FFFFFF", iosId: "", androidPkg: "com.icbc.mobile.abroadbank" },
+      { code: "IBANK", nameTh: "อิสลามแห่งประเทศไทย", appName: "ibank", bg: "#134611", fg: "#FFFFFF", iosId: "", androidPkg: "" },
+      { code: "TMN", nameTh: "ทรูมันนี่", appName: "TrueMoney", bg: "#FF6F00", fg: "#FFFFFF", iosId: "663885752", androidPkg: "th.co.truemoney.wallet" },
+      { code: "PTG", nameTh: "เป๋าตัง", appName: "เป๋าตัง (Paotang)", bg: "#0095DA", fg: "#FFFFFF", iosId: "1324902182", androidPkg: "com.ktb.customer.qr" }
     ];
+
+    const BANK_LOGOS = {"KBANK": "data:image/webp;base64,UklGRgoDAABXRUJQVlA4IP4CAACwEQCdASpYAFgAPmEslEakIqIhJzYKAIAMCUAYbQ5SeLce3u8wH6c74B/Veol3oLybroBIwFneYEq2mb+TN6qUh2wmRQESmy3CFEzogsLNtV9tLOg1T+thMu4ihdDnxbX2fGNdCUrvUbf4YrJCHWoHcD9cOzqr4tZig6g+WCYG0q22tgNFNfMlonnDYCekQUYkuLIKRQAA/uqO/AVj84U9TtS//Yzf/sZv/2M39gCTT84XRvcsHvpJIYlrnPc4Z49lvd389Lc/v0vurpn6NZt+YH/+cVw0CnZzsce8/9hgz4bfhYCtDsV+qzkCxi12nmPxooxzbOF6AyK45lND+3YNAvMXptoJObIqdcnPksjfK9iTLtk5bFghTwGYcxs8CDXShvs1xCXwQ8UNUl/0DLS00+gUlQg5oKoH5HCmOTV2vAmWAn0VK0tFlyfH5548l5kduoQ00VJKUVZGYAoIGE+erbIhor607baeinO8OAvaXSdh/I1rogkp4hJLHLYSvlt1Ubg4LRaZ9kR6takKNVz/KP3nBbjbwgAmdq8956hl3F/h9RQYVgEOOAre6k2YubCJ3YNCR/3i/5sqGeIVNclPDvc4QXnScFHhhJeXJ7tTBcu7mkCdgz7hf/xOcBYEdUy/UuZn4S75djJoQ42/mAa9HWVZk+vaFtT+biPr+R/aFuB2lHdnwJ/QtiDvT0WK9EC5kSYxYqJa7tgQH8ciW6yCyFgmwIGF5G0PPFN0za9xVu6WAmh0vyhqNwwPN9Cj6CZKFlcmR9IEYnzR/37UMqC/UNRm/1A3vm831BYF1ebZfZY4mbWjJ+g2rxGDcxWCdpR+8lTHk+afEiwT1MLdv6SgfLxQ1PUx63iQ6RudWR3+tl7L+9n8C6/ejsObbaCGb26v4hLqcGELl0P/Xz1m+PArM/UIt3z4tOlCPU75cSWjWnA1TjC8HPcCTLufrmxwbP4mZrv1kRcNojce6uJBrLNYIoxWI8YnlfIJqisMRonjIGAFUyCrv/pFkhbryAAA", "SCB": "data:image/webp;base64,UklGRjoEAABXRUJQVlA4IC4EAABwFgCdASpYAFgAPmEulEakIqIhKPmZOIAMCUAaoD3oAf4Djb+lDM7sK/PfaT2j/Br6hfmA/YD0af1g93PnAfzPrEPQA8s/9mfhY/cn9jvacpCH5AcVnoDs2/gOEHYN3gjJXER2zvGDGSM8f097Bv61EtZDkszOU5L3x9geayGhhHE6OJD5yqnLHFyvLuONmT1buhaOa0hPL/gVnS30T9VEnd/UMBrLZsbofLG9L2Af9dTg386wjCTlQ+lDYAD+9Ykf/jQvG90Jqos35nGIJL3mI/fzVBg5aFHmaw9OIvr3hYCLpqbc2f9kwwWM67noMY/BTIXpyZCyIc/bJaI0c0XcXn8X0ATcQg2HbBJ941fMn2HV4/sLJclHuTacq8TPt1HvwxcmeNUsfq7Lhm7sM14aZG8/Klf3h1XyHu7BNM8N701j5BFydlEFirq+y0z65dWHD0/Tc+a7HkudxCKkdbdw4+ahoqaF066fizugqopH2HoXGJ7bYwuqI8EKXYY5z8RMnZL4f5o/zo+2ahoYvH2dVF2Wj54k7rE7OprkIg5xfE1l0pmoPFsRyYBXI5mStGlaHaJE7XWMITWbD3p+nUNRVP2w+lHsK7c8JsXgbHGTsPN3RAxulAdahBuCQDvXRTDfjnKa3F8rWKhx/4f1vunpguud+/2XE1Vo91/mekbZkVMJClnzcUWnchYjE0O4MHGTrjYhOT2CCdlEg3t2b6BuZ3gzv4oeGdnCEWMUEuVguFJpOYOo+FIT+NY+z/vMA3Yxabw1XDAAKS9U/MtguLKcAywUZB7iIlDNZRD66a3vwPyHCdJoKTTBG/mzEjV/Kzl33ZgGK5WVVljDwe2tRqSuSIZulf3xocLVVh8uZog4ENl9lnf2ryDHDROVRzsv32z47q++oyDBpofXcZ/40bPdv89OjcyNcQF/zuxmAug4q+P83JRuoZxIdmfnUkijcwCAlQKUbrUfRq8H1iXO0oHTGKM4lJgNGm2KjAwhwuJL7UJUHVs/4jV8eeT0KAh5ALqnoSQjbYf/D2m0zuX0SaWDNZTOQ+J7P4d+wLXbuOzYJ/K/XXuUhKIcn+WrRiNcyS8mOywW2VRwD563tVP7KglP6mJ/br+5JOGOHFMeuX/I+AG3J4FGKiFt4ggf4wrxSgPuY1vfDfvo/iLuqYXgzlklDA3Nmp/F9aLzGPBR41TukGIXmK8OO8k0XmWrQqRPyzSUrvK0h63NKk6Tn6lLdptno0OTbY0du4vPS7+lm7cJP9m0wwFlrXDm/9++2UeRYdQKKVPTiertH0XjqeLm36tutxrJwcYfnkMxZnYbL4oIdYRgaobQf7BlnBMo3lAAcnohAbCcOR4dosWE/aaSLi7am6gO+p4debWo266OHR2nHlQ7kLSL8jAtvhFeFEhOPAlc+hifRxjG4AVoUAAAAA==", "KTB": "data:image/webp;base64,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", "BBL": "data:image/webp;base64,UklGRgAFAABXRUJQVlA4IPQEAACwGACdASpYAFgAPmEokEYkIiGhK5sZuIAMCWgA09XA/sGod9a/Ir2J6u/P/wbxkEjeZryf/j/u7+B39g9gHmAfpP0gPMB5N3qA9AD+X/5n//9gr6BXlh/t98JP7G/sP7Ht23VlZL9QnpK7HZQPAbSjzKf2b87n1lv3jSa9c16ZUdoKtwUAN3FoW05Ri4hJDNZcQeyd/QIHyodHpQj7n4eNwlj5Pl3dWUnUSsYNqLjDuWKNsNcnwSGnDtbQXADgLmszd+UebbigdlgZxRVJQAD+8Por8fC/Hwvx8Lx8L+1SvVSvVSoKiztRuehVowVVvITPCf1vxp9GwWft6zSCr4DRH4duYxTag5xlQTvi1G5fy8FTVe8Kip7AcMLfgFXlMG80bvvw+zP6jtY6NCISKprfpvbQg7tY0kt34ra/RakgXA1uottCp1xVMJb2JmMB6/JOSeRMfnz1QLfsMXJI8t5GtxCM8yZFmu22gBpwBJ1QH+AJwkGtCrA3nn/PM0fHWXBxK6YGD+rS/Z2NSoElP9j+OSGVLBLI2WxjchZc3OUbzGbPxvLHJBsK0ty8TiGi0jNf++y5mmjzwQDfGk7vqgo7Gpu+X6bsXrzkUbz3OKjX2Pia2kb5ILlu0iWNlXXRLLcBeWFel0TeHAaeSF9I8DoNOnzOFFl1y3WLZ86YPl/u4NGUz89L/TPrpha0FlSDjBAJ+Rt7wTjn4jv8/hCcHzWbIRLZERD4F69jkn7S4iVtFdP44GuFAucMqPmiUbklFZtgBbNVssC91ajtnzYZb2KLRA3n7r40dePJ0sCB9dGIqrFAOJLXaH2fVQA+ifMoaGyvpRKNEVd4iBpHarXwfXO+cHqOptNY5QA8Mg/Vu41AORfNH7Zh+16fkg8CL4KzOaRJzaXg5LtnJLqBdlIpXYdgxE6G8USHZj87BSUE2HBn+31n919yTiKNBRyKUyRpoCu5pLyR6kNeQUQqvW37tozc33kp/6QcSqiwRkalz1gq2sDSq0c7UedvpoWeptsE4x3JgnFKgFldgY4l+qsggPipAOR5pZLfvSgf21TSsYPMFU/voZbl6OdEa3IH1j2l4MNdkCrzSFxSYcwtftvl5CyLBb+QqqG8mFhpceVvktO9AibNLtUHzefjNur8R5DJzCsyhbWsgBe0uIdoufS7ua4ybGtiT1ylTCRUI13WoyqJIAMVTve+Dr0HggdgF9wQNjQzRuARnFNtfquED22C6R3KypUa9tpii9wkx6GF02HfsYIhPm9kvRxKYszWKPcs7NoZwuvd4iNatJaJvJT6smJVVDBfdDrd1DW2raQau/IcUaH3qhWPaudz27wqrfE2tJitPolTEvH53n55hoJzBCTbgNGBRqIT7ciKHAyv6TdAMIMbVvZb2qMBgLim4k34APYi/vxupNJxRmx2w5bJQF9vGOeRS+KP0rxIVCQqZHNXVs4dJFfCWLjiQS58v+bfzLSMKyFuTKKkOgbr2iqzJtmhhRq/fbfFAvsUYiU2K6Qgn/paC3Y+Op3goAWR+NqBfWF4kY0jlPX4eSL+hjzKcxhCNJfvmRRdUpJBhFYmL8WCEYQYY7TodnZg9L/dVgw8UeWSIAu8yM8u7DDJVajm9rxqON/LUvn+Trbj38fTYPBXo71+Yuf+k2WV439s8ADe8iqb6QU1Uvr1vcbJubyAVyaAAAAAAA==", "BAY": "data:image/webp;base64,UklGRpAEAABXRUJQVlA4IIQEAADwFwCdASpYAFgAPmEskUYkIqGhLHbZGIAMCWYA05oTPp8kqof3H79cFbLnl/cqf4P7h+075gH6pf5HqZeYfzU/xA913oAf03/JdbZ6CHllftH8OH7R+jdeFFaSWdUfvgygfvfmppAmhixWCF79vIq1ypmrn2OATWrnzs10WkNocCepeNWGyOM7UiWSEiw/YgdzWFcbVBVO3W4gOI9n8klRXbHdyQJkbf/fcF31rlLg1C9vcdMYR+7K8rPYZM13v5febeR3Svm4AAD+7qXlnP77SoWNeQRAhElXAFVljQGPTkcfvhovN6/PN0jG+uArvOqTt4S/SP28AvyeSNvrLqOm1IKHAzc3xs7E2LjoABlABcNfev9zJ6kFGPb/1Np/NQyKoUxF3+yssZVMtpiaD9stua/jHlngrosT6EQY/dH/RVmYu/1/tBHpeNGIMZeJ8Rd0VwYtd4sPS7udwmoCP+ygU+PRxEi10LDAye+OguKNMz9fUt9nD02J1vLWsa1ic4EWSooA3sxsf80z4Y7N7GuggS0YkfL+3ShjmS48ZUupWmC9kg/e/ZtO5zwR7WDr3oellK2sO9GX2kBA1KYDggY0cO8FM3WHZTkFQIhMw8PgXJRz/1d59i/C+rWyXXuj75Cgv5C/gBgLH8ySxOoF+xzAzE9YWIplpGCLVDze6IPKFoSE1+bw2lHb6WwFDH46O1jMolWbJD7McRbwZk4UTU2y2k0db6sEt9TZARpLPAby5RCsyfsFPc8WCv07O2vw2B7atdM2yzqQjHNNlmKLokApJL6etEReffL85rWWhwnimsD9yOyFBe6TPuTwzwMGh5I0bXI5NyC4vbsmjPyg/ndJb94SxcXwWl83h+v4QJe4sJ/LawzeW/fRPp+bZO4GsU41C8HoLXs8KwRLIJKf/qv7M5qBUYqzIwxrDjZWtT5UvT2t1FvntPN7o6HUcdswGEl+7KXeb71gfqUFSp9PI/8k8sVoSl16POZqAxLdam3XWyBnRgp4jz3T7WAzkWbHJfUaYHTg9ABFMFgKmlC3jAizyOTadp61hS1qVY9VB+VMfO1tJ2uVX1bpm6P0DzLfQdeP+MtqeWnkmRIbpZMfl5q11UzaLoS486h6SxYD53m2yYdzGaT70hWfmOHNqMDjEZJ5TE0UWgiNePCqGimXHBVl9ZJtW3X9GcZZmVLPeCxs6BFUIqHI1CHj9bZABHT7czhbAowMIEDCv/zvcJ7CDo99oY9qGpNKlnZtfqlYL9Fyy8m93x3K1G6nCV0cisrB4NwMOkps5ySjNb2vGt/EG+0XGzM1i38vCFfyWz+m5Zk+rlTMFxLpSHTg1R1QzrX/5Wq1FvEb0SFePS1KgEgCeeBPhHuC2ftZ0aSKhdCCDmLl4b9qPFX8QioALcAFc8XKCLpXbRBMelB0lugA1AEIWn1eFJR+RJIms5IyYCtZUNefXyjCXLmFex7qu3kjzYrReXLAnhsVlAMiDynTKGRNljBzV2WXhPWaCgYX5O/DOdpHIpdRm6Xy3U6ossOqVM1iAAAAAAAA", "TTB": "data:image/webp;base64,UklGRgIEAABXRUJQVlA4IPYDAADwFQCdASpYAFgAPmEukkakIqGhJlkqwIAMCWQA1T3sQA/xH4k9EjwhIQcCcm8538o/7H3AP1H/xXUA8w/7YdU7zgP5n1snoAdKz+7LkgBmFjAYEqlGe+Sf6l1EAt1nXgFKiBNXLTkL09L6YtS4WiM8almE7/TXuIv5Q2mRRtk5GyyUG7XGSoH67NCDNrmEgl8m4u6qzXNmDgvT2Lq2Umze6l1wiKiA39PM3MxVh6GgpqfNWiEds7AAAP785lSuyQEyAaesbH4FUfkD+YsMQbnK4Xwxq/8TH8tx3h8+GSeP5Vr+echFkMmpForBUMyTp004e9iqIMF98NVxNErP4VjPnLdOf3gOpK6VMvz+D+4xYrog6nIXZwhX/iKkMNkL6jBfmP5qB/EBpZs7OBbJSPi/gMvChgL2tN2WsQAO3MIH1MHIjiJ7pxujXBV+geFNKoPIoxFSaQw+44/ec/5xsfLiVjIVo8eEfwzP+av1joEsED2tGHxlfcDhovXTxvn/jqfmsU7cNwKtkDp0g8pkNnO9cKqvW+qR7mIdJon/wA7wORUDRGvRaouJGUG8v/MxWmvIgh017tnMA7vdIJPjYyR2W2HKmXcLXvrqa5fGZOdZdOyYDD/cPde/PROu7vJcNkk/uTZr/vLLnhwvoli5dpx1pnu+RqWu5H2Q4K+eerLidCDxhNDuWIU9Y0vvtj29O6oo1GEDwwbqcFbNaFt1MXMP3xUwKdiSrl2+QEvyOcvNToht3Md3PuoezjUSkI7Qpxc3Os35qQ+Ho0vx1sO9xM9/wM8rpCNb3OUEvCXUM9dh6BunBVEn+htHb/ha8iJPTHjcQYZh/hPt2GpZ8Hz/SEdJI8xmpVLQixkkssj13ZpEtxl1gPdzlebWfqZTf0Ekp9Swj6JtSNXoF7gE1/DrRH4DUuGb9lP0Lvyi7XJvMLmc1K+BpX5VzR8rVX2FVyEGwnux3Jbtqx4bxmFMe4wO+FNqXmAPNVWQa17Lhu1++BM9lmkk3YcvjGHVT3xWdzXLaC7ivwn5L3tAgnOhvgNpIP+HF/1zimBUIamM/HUH0DN1t/LP7er91Jq00+AigmQTjZ74EepFz8uq6hEU5hNMtvucllUaanmPlMpjJTnkrtD7vjHtbamNmsvuCwSfKF4bDKRCoUH0uExSFjgXlumS9qmTjOo8uf3WpT41r2TjxJqpzELDY0kJjnXSk+KsHBgT0ckNWF3h0eFfOig+klCelWlFkLHeRWHta4zLjtf8iIZ+Hw28NnlIXLI6A8/wEOJcnQ8S6LzjMvxRx5yu0ClwTQ/G+WOQ1OxkHud25UY6Zdq+20Y6anFQr/G1Wj5an0YxAAFD56gAAAA=", "GSB": "data:image/webp;base64,UklGRt4DAABXRUJQVlA4INIDAABQFQCdASpYAFgAPmEulEekIiIhI5QKQIAMCUAZjzuXZPmA8k39gPcpvCnoAeWf7HX7aftV7TJgSppnkA+rBsxMoT/o7/MJ1K3g8T7DW+/j11VtQGaCIQUZqCBy+N6B2Ar/CsHhRzYKjoXXrD+UePi9w+XWOTmnnKB4uayfYUR6dOETmubY4WJKp9RtgCy5yiZOGgeTOwveePUvvba7+EIyZjoMN1vcpzL95CHw3OyrEFxwAAD+7XA60iEH//sHf/+cB//zgP6YOX4hERm53miCQLeO031hmhRob/uI2jiHlH+BSIJqMA/T7FdI3jpwQNKmAesQqfC9wbGKdRd6KvFjNrebA5MO3AKg3hPamaDzHmRJAGzR1HxIyZ6RNAhSAepnZTGhomUBnOiWiuND2XrEEvsmdpAQuQgAh0ETHUMe9FpwOEvaPT5UX5J8ODjMWp0HofOJh6m3A8r19YSmR0Ym06z1C0fT7yV6znB1pYjuSz5ny31VftNiQT735Hnt4zT65G8qr+LauoZpMW8VzU0AGN3Om3zq5JMaepimHQMf3MHyf6p3Vs3uSve94Jr12CV5v5x5d/TRjjlFCpM5RlfD4e1p4TJK5w3a5IvK4wszYjLmoV/LCrAvy0XsuJsORou0yxLn7pLDmGJbyTn4V7aviGL0jBDh0P5fP+E+ziO7A+OtuhxULgCxPM5r8QKEsy1tmjC4WFbqsh+aZ7RcvX25O/c/hDjKZ5NgNGPZFdmID6dn7/z/zgnpHht16ov2FO0rd2NRuGwQBRKbAPYLSQOvduqng3fs176x/Jn+/bGx71JV8jCc+lzahx47aI4HtHNZpFx2pz3Bz+CAf/OwsQEcVJo+fu+RYSaOYeISD8f1G4hJaZAMCEO8j3MFp9yW3/WlGpd7CnXY0QyPildFqrb5MTUZc1JEu60/vXk/wOlEKq38wdErTmdmYyyh+VR0j/sjKL6NMUcnz2O//QwMs3fhKhxDnHSuyP4iTdz1mdcDmXm0QYZXx3aC1ExfmbomZeUtbHthVZAe2kp3OZIP6vZIJnu98HC39uWAH7yCF9bokeGOzpjvb1OZI2RINMRC4b4KCl+A2766MBFF/2DZPvX+2uL4HLTubFWeRHst2GdX/G3OuvP0BbNy/l4EGD8Gwx9u6Jxf8QmoLLObAPw8GQ8ZhlBkrhNPacNW1yJ/trc+XixALwK92H40YDuGETtJ3gimabh9v9F3Kmee941ZFn5R9f+6vLKZSNqipUZUYKMNBttk5xE+jc4uVPLaqE/whWHIoX4lSmzOp8kgnSqde7RRgAA=", "BAAC": "data:image/webp;base64,UklGRjgFAABXRUJQVlA4ICwFAADQGgCdASpYAFgAPmEqkUWkIqGWqiW0QAYEsg4A4/hJsyfMi+N83ewv6fgmzl9kWej0VfcBvuPMt/DP7d+1XuxehbyAOtv9ADphP8fX+X3PllD3f8lnJv8hrJPkrfKf8l4QS8z4dsfnoT/6vmk+nv+17iP6q/8g8/XLSKemRAaQAMmkMTeFc5+WsvPjd215kYaU28VuMrC+YHXAthWG3uLNuujvGKw4ac3nllEHAnHBV5faqyXK2SzzbMjK2SBZxDMcJeNv8u9YnQaiQUhJcwojG/Zdk49MkkkPig1BZacAAP740Av/6B//wH//Af87r/jE4KpXC57/B81gWr2w4GgtW5AkcUxOy7AYlaMh24+ZW0KCE7cMaRgci6UGs3MOuJGin5g9kb4Ak6Z7Mtx0mkFrJM0l+RAtOdeRw9fRFP2rNclIv/qCytu9+YqaqYZpq+aq4mUQSPY82Qr/u+5ywMVNU12Fvv39UtnBvta0p4ob39zk5dTXzA4iLRnzre3wdf8J9vv9Xm+WYVLE2d8vp0ely5xWYJtM17nX9p/n+50l4HbXt+Xi4pTXSp6Jh0ciyWyl/GXUDl8a2ZiXO7FDE2KZvOPyRqJLR7XdAZW02wKRl+/PzA2Ig8b2qvSHfj8sAX0gsWZt3qJUpAjaQ6VZ/A4l0tnqy+pjD78lrK+ag4ZywQzerhvL6xrJXU2Avld1VwHV4V/OlvYFknzON2gMkU1AxHToVns+rM+0q9EEbPabLOCq8Pg7AZv/Wl4RWgW5f8e189U+4a/qEPGtW7WkFDSgtX+sBQEX025lXgwo9Aa/8qW8Q8NDjB/ia42L+LtoNdG654ZrXWlorMnQYb1FXtYPzinDc9oo9RHFFbQ/uGSBjHuuSx+YUKh3UcDajDfdRgv90LFPAGHaBcjqN3k6sRJ8PfGAFS4S/2NC4Cg1KwDnUsg2HOk3T3TGlKF61RnX/K+U/kJTsio/i01/mEq5NfPCd+l4Afywtx+1rGvLHh/2FTYv4Bujnrt7UUKAuLN8T2nQ739yMn7fTm5k+nBqF5HRQ85JukVW9k7JGGqrgtFMXMX/g19hvgDTFufOyuf/VsVsBZQRlzFGj/NLczjC+fbA7mPTCkkJevuUelD6kiCsaDsZo1s+yBR1SSStJfMrPkvWslmycuDwzsow5O+OfP1rCRpgEAtdMXe+J6Gf3klibGzg56lQahVgrHujzCPZ7Cnkw4luZJ3BMu+FCdvC6kXpZBAYR4hsHarUEOECvsqp1jQPgMCC+mUSlUYtW8++Q0atiHBaYsN69+JnXQlPES6WQOQ7uCmBbpzHV0s8f20ZQ/lx5Q27js0AVLYY95HiO8gZAWUjbt0CCH9tPK+6NFsKvF7+zpkd9yIhRMTWsX3u0byjYYYI7FL4wHO/mwVhaZmbKmvpkd+Cm6O9IMot5XY9XTFlAyuKiaH0x5d+xukF0r1n9H17kNZCUl6tyDEuQS0ltEoXMGRlhpRbQ06kj3JX1lP40L/i7d9j/5fl663GYbAQ4ZFXjKbP474RQMnTWU4CQCZGYDbR4ZV8yu5ywLYKppTbmX4Q85CBfdC9SJTwIs8aKVTFFDEmmD4MPOmvoHrbn1bf9F1t7anUw/qnhF7+Etp/wJS7SwGVW52ay4QxbAHTFdQ+rDFBsn9temsrfyX0c9dSIVdTxgHgFjSjSCbaxbKmcp83UJjLIVOQfQQzB+KjKP34FbwKnfBwGwwY1UGtXq8IrEJ+6HNfUl6OiaoJsa4vwAAEpgAAAAAA", "UOB": "data:image/webp;base64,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", "CIMB": "data:image/webp;base64,UklGRvgEAABXRUJQVlA4IOwEAACQGQCdASpYAFgAPmEqkkYkIiIhKBcbiIAMCWoGcAy1kAPxA7e733kvwr9ny2/4f8M84+wT/SeynbKeYD9bv9h/o/da9G/oAf0//Hdbf6AHls+zH+5npL3gDV6fDfjdk6PyFdPWgPQDuL+IGhSepJoEelPYM6RhpkvlYjHeOYJ+mOFf9L2bKx/G3SZorUlD81Smo+MQ/8JiWzL0R8CUF27EAJ5g2KGMRJqHPjeWkJ7yJUm6ePp4ZHW7KMpOPCcU+ayofskNBBb9ZTk1rrnVKEU9CmZ4ucAA/vOrXiRseGiw0ED6u29Tp+nRmNtz59rt/+0+zB/R3TP8UDVOibtWCe/2z4MSPCZWfWLKAsEbc4zLF98ttalmuGohzB3EdSsVwkxuD0JWbZ5pXCIpeSCpgEnmcPSdne4ek+gOgrGNrng0mdOH/aft1Ckr/x/EGicGs1CyrCROVuV6Fqp5ghuMFKE8dli1L8ghJv9ri4yVaDV/OnAoxiwu6D/L/yXmd+YrT9ZVWIA5lX9/PMtrfb4Y0mx5en/a/ITfOcao/k48R3Qu0RO4kRTjDJIHV6Oye5EI1+5NjKB91csvCGotuWAS6C2lfM2152mAaABpn50MdLlYf9AO+rtEjBmq+z+QtO7vdB9Y3pTHzbNny4VMzvtJzX+iXsNgiQrFOy8LPxsKaeJ2FRVOzCmyOziOj/57eOe/7sXfvirpYxvSfCc11O4370dlx76KOTwX0GzIp0cpIYiT6+hFOWaa+FmkpHmuO1tnVzvTG0D0vu+NLHAsZi0noLqdKZd/DaNB+llPVKPsn2tiZh2k7laiWN1Dp9uH9752NMfFm1XjTz3pQAxlpB3gHylxLvctGzYUZeTQhhzaTXWBhJQ/j/g875cGOTZ0db34HdH7aTrobQk2zuBNxrXL5HIUhwwSRWpvKHZYDUCVbgpMxH5rIhRlN2DDdVZB8YALPyofklYmJwN/iI+r6Mfn7xzKRhnth/QX2Zf2+6clKM4/PL7Ot8cJZ5qEeiDsRhUrpDZ369a5dlwLi7JpDkaOlqaTGQa4yltTqNau530ebBQQxJUoRpTYnwiBWs4KzFB92I5+8TeXezfItZhX5pfjr3wjaLY0SM8N4K9gD+e1/WyfpG2EickrWUjuywB2wJkvUIak12PvoicOxzu+J3NX/g/gboB2pYc2typXyuFa3nVs+MsPrY6VUiYHZtEzgbqXQTcL9sb6IhQc16JMd7ZcNC2AbRcOLUXaJ3rIgi1VyWuwCz/AIPa9mUb2mFva0Q9PymnMDT5CgKSbfMODSxGMKjkKCZRYzIKBvWbpOElZudSrstl+7j/3+wpWQY/oCc8FDc9ME9heTQQ7aw5POBindeCpHGuuHg+/jLbygQ3491/xUG6I2LaY1WjFleD+1f/tCPB7Ot9GPd/lXeCXeRVZElL3tYh8qoMj+oDmmdh6tYKE0vCNf9T8XbQWkHQT9Zqz9avdpkXMW3UBmQns2t+4y8f83x4reud5pfVqQyviD5mhQa7+rT31mYj/6os7guuxH3aWyGkLC4+W/2DdWSRj/57K+w4apDWiHb73NDz+e/90u9KX59huf33n2Ir5UvoIV+j70paIBiXBEqLYeste+3bHOhT38dftfkC2Infh3CiczRbjxmDnSjcYRA3SQS1q7AAFaSAI0KulEtA6AAA=", "KKP": "data:image/webp;base64,UklGRqYCAABXRUJQVlA4IJoCAADwDgCdASpYAFgAPmEskEWkIqGXHHxoQAYEoGcA1Hi+ZmiQG2A8wHnO9GZ1AHoV9K95MxgXGkTB5wbdEhk4YO/f9+VJDCT5KAhbEgBob6Wfl0q4pl16rwHPDHVrxofpcVquaO7rTPdBG0AIFCMsxZoyINSA1wf4dgwwCkW4uhR2gAD+0Mr/+2h/+tD/9aH/Nl83UKWRqGzl9R4EpYLVISeEWy4UDm2u+tV2vQ6bAGe2VxFaD7vnBhjFp8DeYvcgx1NuB5E2GBwePIUHqFRYdhptFHx52GhkS9/LtWBXq6II9foR/ZGzCAE6SCqSsXD/8cSDu2413ZAgebNdTDDt+gnbhJIxTwyUsQzcH6q7QbpBMq/yHyg4UEd2Q0X3XgaCNkEXnFgtr8lbCVzqXIyAJ+FZu61xgb8yaWaOHgnlrzOt1pjH5K+s5JfKtjOY+ae8EY3VHcbT/WmqzZu9dSSGVj2zcCriCSdvt94qpWEmKL61ifW4qLfAUHh+Fc8Te5n6IqNfRTZWhZQ/rwBT/qoIgoH0tmHTyDe5aR4LTKJvCT39OC/2qQTonSZ06yZr5Iiu3T70lq2rNHvNB53pAqFLPIV8I+xIJl6j4WLUrfzuAQb24vXZ9PH2AIv4X5sKbNSc5prk6dxdoXQeOQrcfWcAvVacXCZHh34PfIo9ILAxWc4fKryATvlZTdHZjh6AG5A16I1ieXmjeIyrjSF0rJ98+N+MmG9D/mQSPQt08LrrY4KH3jnGe+r01HwneZA62A/k0NR9zEPX+jOe8C553LJoPByFpmB+PMM37oE4bIIqdb9AIvbGiuXqSzZJy0d8dADi2aBM3HA0nKvcPzvspAhxcbaL5iuIUtUJv9924QYuWpGotnGlrONXBCEFIAA=", "TISCO": "data:image/webp;base64,UklGRggEAABXRUJQVlA4IPwDAABwEwCdASpYAFgAPmEsk0akIqGhKPTZiIAMCUAZN4VhM+iE633H/E56WXmA82bTkd6AX6y62W3pApofk3XojeGhtR8vrKjvvIlzVTbxJn+m+n8bZD/KXSAOcRI++UUwCZ9yfb7Clcb2OjrLZZLrCrCgmDpDI5ZFlvic8X+M7XBK5JfYto2ejxX7PNsc/pYw0ZD2nK9N7U34FXmYc4FqBYi2b+MroAD++FTozUJTq//jeNDlWouv/xaGn21b6+qfXc0yrmZpbU42Q7Z7DYJojCejJ9dGaDZieMKoX/WA8QF+TU4qiaw/0ztm5aM2+/2UZcL1K8zP6qE7Jgx+OtQg2LGe4IfyfQXfYRP95jjdbv+5l63NujwqoEzX91Eej7xuvRFUQ2maPqBfdFZXcgiEWIKcJs0+Z269Jcvxna2CHTOVRMsXkUPiQPL//LgWIiG5B1BUrez66QoYLWo1hf/KEP9GWbyXzUU7SoFbr5ijUuetYPSkMCABr72WwuEkKZrfFparSnv0PHbjASGH6TGshqg+je0ANbU9F7lqrKXM8GNvvaTZ+2jrn/JJdr/x4S7NxT/z34/Xfpws4cSwvd4di+MybR02Ihik85mYq5F/Uzi6XXc+tdgeLafD7DSqVUI1jzlgFM/ry9BChcl6RpQYMIkiZzEeDpRxPkH7FrVbmSDYf6qgoUHRhBFdu1fh4JKOIOlxAsuegk7/f4lZK4O/xrOvT85SNMhhDsK7QkLoH6wbHcV0d342rLSvL2xkDE8kmC/T6of4B40wZfMKzv/Vz+v/NHEkcVz/7qVb2frVEn3Pz0Z9r+JPNFxlLS1P4bKkwCAPm8r7BooxjlGD0fMCx93eO2hU0qHVAqIXVtOdNefwOxjWSOEjKiXxFZlf9A2ifEcejRILfm1ROjISvZk7CT7MPJkZggd2KyL3/pKt+fY3JQzLMuW7NtuQ3pf/yq467R8U2mz0Sb95xJPg7CHega6xNu9yOvtSdAyFbmUlDR1s3sExNncn19/TFZLIe1LcBFHL7+ul2LsdYZSKo4j1Mp43WvxkUUrnMe8iMnC8TW4Ni+uKH395M0w06Bt3rIQEFFzcZZaAhnOBga8nOSkNcja8MI1DseAsIkgkloHaUtdulevrCzfUypMw9R4TxSNv/1CdP48N4d/tzf9FSWS48SGNR9YKCmlU+nKJsGI8HTu8aqz7YR3k5vJdCYUS/iLkbpmoxSTs8DHQWEytS5OAcnyE+WKqfzApPwn3LxMpYP+Jikz78vUHtC9efa3b+w2EHlMRSAjz44yfZDfoccKvm5Ysi4So6LfT/a3BWJQN1oP4DjiF0B4cnh8SWcOqN2yIJRhnArOZdl7XemgAAAA=", "LH": "data:image/webp;base64,UklGRoAFAABXRUJQVlA4IHQFAABwGwCdASpYAFgAPmEokUWkIqGWOk2gQAYEswBqnsD/APwz7lzGXaOOW7cjlPEuZP9H9yXab8wDnM+Yj9svSm9XHlJdaT6DfS4fuX+1Vmt0oao2geOMlkQ0bygITzdVjFswyyR909QWnKeauu2f//gl6HAQJN79jWpw6z89uoIYiZxiha6jMiqIX8F+8yma2+qdtXup9Bx9VVWPDfCE19zW3zRd8qnE9XAXJ8ynN03AcS03A6ccwBYOHvXlRNOiJ41+7hQEaR1eHZMWt+bhv6VvdL745aTAJ2uO/bbqvrDsRdUecwAA/srlu5nXxufn5zymY8qP/7SWy1hsCC8/A8YH55OTZ/D/sjp/pesA+cCL9GVX1jbu+Yia/5YrDtix6sKOTFz7V4lLZuf0vUeDZFf0i7s0gUpVGzkNqnv77kJH+inBW2fuMx7hRk7gpdD63GcD9lXTmcs+gaymV0NmjUQzJ8gKfWuQzfxchhj63vefUqEIVXzJ4nWgN2XiZiUgnEbU+NTBUl2ibviL7M9KSPWs2JK4utVfl836pQWKGeGk3sPJXThCtTbOnwhFIWBMOa/DtEEU81otf/1KQhHg79iR2X55+wtarJ/8LyD+FuMTEVYcqYmGCOfL72vIaefxgnv5z6L0pNX2uDgnCDaPYGeaaw3MOL9yBeX8r/iDCNPzDLPHV3Z3c+z4GT3HXBko8/rDKl1G7sY/5N1NllVbql2KbT1HONt7/I/77nMDN5d76G3PbskkLHXWiT8Eu0kjnTQijBllXAZoN6IjdyvWV9QNeTwb+iVOgXvm+J4lQm6K0LB4ZVnu69Uh24N3ji+8WHNNIK1c78ADFNV+8GnXsl3z0gPmzomNxk5UpXZ4mBsOmO+TeMjmgbtSUSAV5us2xtPyZsOaA9HYv3HBr92AgIkzEF3y2LcwHY3+4pbPs7PoE7GdIApXNdQhIqa7HNfAg+ku/4/7PHIYrM9ZffKzQJjmxrkjVeuqvSfar79T2zj/ZBjF+rZUePY7+Dg7FL6qL2U1OwSQBoD7CxfbJ/Gvce+N+4VZRKlfWVzXtKVxUq/Y2M4jAT1C89An4F00sl+d4WP1jniPPdSJDELmueYsejL+4duiUvt3ha38YzW/xAcCTLPB/pojMbFa28sAyZ7QMy0ImFOjE0jBRgAO/Bv+bnqPDwoS6EiG+018kxM2ALie0Phsxp97uVdov3zFsudwfoYwJefPHzssxltenUzYRAupQ/+6GWyYTuBcsw+CMjSlkRUeGRnivFGngdH9du+FDm4Mctk61baXI1Ahrl7D3d7TGsdfc9AdQaNFNZA7xERRNU4cDGUa3QOPMFpcGT3Devd0yu8tPrpxq+um4TyRUsfArTXvfLjYla4P0Warnh1VWwnNDyJL7zZ9uGqrQHjUWvZm4a6xJh8ZD1hxga6isGFvPPsPNurApJ9sJ7fFYhqGUUoO/SkRYQ9ACE/OqysrmNg/sqyhY2JRedMeAaBWubQ5512T8swTIJ2AKj/M6BX1uK34BJP63GazGiQ//4x8sP3ouCMwV0fWbDo/QcZ29loZCGXeCWKV4ljX1Y6xSWVB/3tkWo7/p/lK6hygdM2pJTRe0Mz5MlVoBvLSQtVRmrhQ/fxK12Og/sBNagfh7D/PUwq39Q3zADGcMZ2xA4a40U/rK+0S7JeW3sueaSJ96W4735ej4GsMYjXlCBCaL8AcIj4FzTGWzXSw2zGkXYQan3jYvC6MmP+FZX0EjTm0lonoSNeTT2N5LIL3i/bvSTpTA7Oz/xC1X89eHNuem7YYn2G0Arh8FstsaiNquZeG4pZrT5covdtZRjnKc/A+gcemE5pqWB+kek1fJrocS2vIOgBBRgAA", "GHB": "data:image/webp;base64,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", "TCRB": "data:image/webp;base64,UklGRpYEAABXRUJQVlA4IIoEAABQGACdASpYAFgAPmEsk0ckIqGhJlSawIAMCUAay/IfieSA52hHvgOEPQBymv4gb4D9ovWA52brM/Qg8tr2XfKIufXQ1+tfZzjwNE/wH5PcgO1V/gN9Sw3/p+Mfti/yj5pKDH6iWeF6J9gP+Yf2//h9h0tV/I9BtHJcvnQntBV81RMiK79EdNiwsIBIm6OS/6y7o71wrYF8mA4UhGthhfS23+fEdzImvMGGARP9qFpLTYeFlsKz1D+z0dLNVAPcALxjXjZjuArjTPjaAAD+/CnR/19R1Gx9/gODw8NDagYdRzErM47ereNT3el4cBmSYkr3QqNBua3Hiw9TQnchs37ef1adrRBRHAp3NP+yKp0si/1utF2FQXvcJQEA7gfM8mf2uqt9i0c3fEK03PKEvcwrISB/7IL7n3xHibeiJ41lAoc96ZHIsf2hoMHX/RZk5XEUAK1W/j4uZv/dvlqd4I7yWNrcshX2WpjJReJAftfvHaco+IWtzeHSR1GggCXdig0av5T+2pm3sk4YcHIT5Ct1jaIsanoSYjLnr63gmcUDXBNJc7M615PQmUHAT1AwzwL7njWN+1HZs63Mc93/e5iRrdRcqf3JxhO2bgLwheEDb168WmWgpkcMafbaJyq0kRiUUkFk+Bm0HW8BteM1q1tglCPckXNJ1ecSBV+UjgxwqBpZWCH8BClF8dtzoN6kw9aUtb6Eph/j0EpPtNBaR4pTNKuY21Rpn/DIKaCn3ocFU+hKNjNdJrEmr2dlJyaVulvedqlM2cLb9OL/qh7m7mCP/6RwcLNJZKGKjY2ujV7nri0E7pm54TQTAi52irL1eVWDRgcEZWqQG4BOyt3CYJbB2pYm6XYCK/iDfOc0URbRGUbv/9XYPNnRIu4bPO+KEhnWHUD76V195lIzCPoxWkj8/Rc0cDMSrh2KyYg4vrVipr5VEXWkRh+G4IsZYpAaVJ6Hde+5XoA/7HPnfmod/G4p0PTolZhf+Uy5/vXxE+cCHOgaSknl6g1oytWbs9mv7HVUob263UVR1tnukmN8qHsAAnHMpgb//Ip0LxrD/ieFp/kspSg//b+ArT1O0xyuGeHWnWrTWoX8nM8CbQYX0gETrMsbU+LrRgthdrqp3ggEBHT/IhqZsOJwbw6O/AB7Dt1MaKbsf3tQ6jtIW8VoKQ0rz8kyK0956h0Smxv9olnjcxJgr2DNPuJjSOmt3CAXyK26TIyyt5XXk+GnJfr3TKv5EiKNXyaiaY2/QFGPZkeOqJH01D2dX3MpJIFUpE7DD7iwdeSmRjITjlJ6ye+k+t9+nLhP6inuezpTEXXUxyno9ZTZcGl/DpNe6EeFJAAwoh3D1e+Z6Eds2P8zXIAEO1UtEucay9JCSa0t18cqhcRsU3is4PvlP/7+MWCP0NIFpFP6tsq9nFL3OlXYnB5i90Ak3oPIPDcLgwM5ePCq689IvcoBlf+VRSfshSUMfwZf01P7Ok3/+vdk+RP+f3QUaTBbcK/KJOB9NhztpYvUzJFo+5mLFZ2f+b+LyW1yR8EGFy7qm5TeG4S0AAAA", "TMN": "data:image/webp;base64,UklGRr4CAABXRUJQVlA4ILICAABwEQCdASpYAFgAPmEukkYkIqGhLHgIYIAMCUAay/7vY+M7407gcuWXHp0/YefD/HewDzAOdt5if1A/V30QPc76AH6X9aB6AH7b+mt7QHk9PIvNne0z4xQ2B2VB7RlKkfAdsHGFl/jHCeuMntT5kWpmrpupBVOdLYVAcY9NO1vf+k8hZK1OSJ+0g0NrVz2zLHtgJdOAAP789AAaf54tHjyr+EtL8I94N+7QdyEfs1fQ2//wa9rHqZYtqbPiILXDep5JW/oRzKQAUr8AxdXw3N+Zo2mTXfiaIjyDxk+3il+XMOfzdH6ZEL8MC5/5Sc8//5X/2g1OgTpb3Zy+1JO/sXC041ISyPEc/+yag7ZygM7zPodJYOXc7fEFbDzDby4eqsU66AybAhsaFoixp2nDBTCdUWGsXftmWTwnWoq8e14rthsY/qJS8VAqPuwd2WeGdtl73Du6AUuKWXvpWYYtHKY7m32KNttuH49Pe9eqBpPWv/CrWG1Dum75zpbG0mTMQbFTtEPzritjNTQBBdcSs3Q4nN96G5kV3Czu3+Ih8buzK/xadWBAZsW6Tf+e74rldG2R1CrC20Is0C5FD8yqlYh8lhMZXoq9bxBb3AVo4nTfGcHvtZxKS6VeO6qJ8t2/rf5SwiteRrRN2m+ZlHghJrTfM3IBCxilNgvTA2QBSsw/SEeh5Pspr3G8A0u8ejvkTwf+MfVgkLxh+bdFAXyaSPAFZDzXHjW87oG5qc2g1x8NLNxAI4uzZlMMAcdt48xsEPy4xW+CfMQfR2yJN57De2X//GNHTVzEK5XuUJPQg/0+cFBqgbp+mbxY/7Kef3xUjqUnQpop8kTPgrPWWhjlTIQS0/KpG31JnAa90qDIDRHqKeziFMWmmbIdFeDY7B2SQh3eRUIr3FoAXvO08EzSQYAAAAA=", "PTG": "data:image/webp;base64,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", "ICBC": "data:image/webp;base64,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"};
 
     const bankModalEl = document.getElementById("bank-modal");
     const bankGridEl = document.getElementById("bank-grid");
@@ -1159,15 +1852,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const bankEmptyMsg = document.getElementById("bank-empty-msg");
 
     function openBankApp(bank) {
-      showToast(`กำลังเปิดแอป ${bank.appName} (${bank.nameTh})...`);
-      try {
-        const a = document.createElement("a");
-        a.href = bank.scheme;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } catch (err) {}
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      const playStoreUrl = bank.androidPkg
+        ? `https://play.google.com/store/apps/details?id=${bank.androidPkg}`
+        : `https://play.google.com/store/search?q=${encodeURIComponent(bank.appName)}&c=apps`;
+      const appStoreUrl = bank.iosId
+        ? `https://apps.apple.com/th/app/id${bank.iosId}`
+        : `https://apps.apple.com/th/search?term=${encodeURIComponent(bank.appName)}`;
+
+      showToast(`กำลังเปิด ${bank.appName} (${bank.nameTh})...`);
+
+      if (isAndroid && bank.androidPkg) {
+        // Android Intent: launches the installed banking app directly, or falls back to Google Play
+        const intentUrl = `intent://#Intent;package=${bank.androidPkg};action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end`;
+        window.location.href = intentUrl;
+      } else if (isIOS) {
+        // iOS: opens the official App Store sheet with native "เปิด" (Open) button — zero Safari error popups
+        window.location.href = appStoreUrl;
+      } else {
+        window.open(bank.iosId ? appStoreUrl : playStoreUrl, "_blank", "noopener");
+      }
     }
 
     function renderBankGrid(filterText = "") {
@@ -1191,11 +1898,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         btn.type = "button";
         btn.className = "group flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-3 text-center transition hover:-translate-y-0.5 hover:border-[#EE4D2D] hover:bg-orange-50/40 hover:shadow-sm active:scale-[0.98]";
 
-        const badge = document.createElement("div");
-        badge.className = "flex h-11 w-11 items-center justify-center rounded-xl text-xs font-bold tracking-tight shadow-xs";
-        badge.style.backgroundColor = bank.bg;
-        badge.style.color = bank.fg;
-        badge.textContent = bank.code;
+        let badge;
+        const logoSrc = BANK_LOGOS[bank.code];
+        if (logoSrc) {
+          badge = document.createElement("img");
+          badge.src = logoSrc;
+          badge.alt = bank.appName;
+          badge.className = "h-12 w-12 rounded-2xl object-cover shadow-xs ring-1 ring-slate-200/80";
+        } else {
+          badge = document.createElement("div");
+          badge.className = "flex h-12 w-12 items-center justify-center rounded-2xl text-xs font-bold tracking-tight shadow-xs";
+          badge.style.backgroundColor = bank.bg;
+          badge.style.color = bank.fg;
+          badge.textContent = bank.code;
+        }
 
         const nameEl = document.createElement("span");
         nameEl.className = "mt-2 text-xs font-semibold text-slate-800 line-clamp-1";
@@ -1270,7 +1986,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if (q.get("note")) initialNote = q.get("note");
         if (q.get("amt")) initialAmt = q.get("amt");
         if (q.get("theme") === "green" || q.get("theme") === "shopee") initialTheme = q.get("theme");
-        if (q.get("view") === "customer") isCustomerView = true;
+        if (q.get("view") === "customer") {
+          isCustomerView = true;
+          isLockedCustomerLink = true;
+        }
       } catch (err) {}
 
       idInput.value = initialId;
@@ -1282,6 +2001,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       applyViewMode();
       renderPresets();
       updateQR();
+
+      if (!isLockedCustomerLink) {
+        let restored = null;
+        try {
+          const sess = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || "null");
+          if (sess && sess.username) {
+            restored = loadUsersDB().find((u) => u.username === sess.username) || null;
+          }
+        } catch (err) {}
+
+        setAuthPlatform(initialTheme);
+        if (restored) {
+          setLoggedInUser(restored);
+        } else {
+          showAuthScreen("login");
+        }
+      }
     })();
   </script>
 </body>
